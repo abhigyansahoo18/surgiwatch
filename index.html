@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SurgiWatch - Post-Op Early Warning System</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js Library for Vitals Trend Graph -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="logo-area">
+      <h1>SurgiWatch</h1>
+      <span class="subtitle">Post-Op Early Warning & Nursing Guidance System</span>
+    </div>
+    <button id="simulateBtn" class="btn-emergency">Simulate Emergency</button>
+  </header>
+
+  <!-- Main Dashboard Container -->
+  <main class="dashboard">
+    
+    <!-- Left Sidebar: Ward Patient List -->
+    <section class="panel sidebar">
+      <h2>General Surgery Ward- Block B</h2>
+      <p class="panel-hint">Select a patient to view or enter vitals</p>
+      <div id="patientList" class="patient-list">
+        <!-- Populated automatically by script.js -->
+      </div>
+    </section>
+
+    <!-- Center Panel: Vitals Entry Form + Trend Chart -->
+    <section class="panel vitals-panel">
+      <div class="patient-header">
+        <h2 id="selectedPatientName">Bed 01: Rajesh Kumar</h2>
+        <span id="selectedPatientSurgery" class="surgery-tag">Laparoscopic Appendectomy (Post-Op Day 1)</span>
+      </div>
+
+      <form id="vitalsForm" class="vitals-form">
+        <div class="form-group">
+          <label for="heartRate">Heart Rate (bpm)</label>
+          <input type="number" id="heartRate" placeholder="Normal: 60–100" required>
+        </div>
+
+        <div class="form-group">
+          <label for="systolicBP">Systolic Blood Pressure (mmHg)</label>
+          <input type="number" id="systolicBP" placeholder="Normal: 90–120" required>
+        </div>
+
+        <div class="form-group">
+          <label for="temperature">Temperature (°C)</label>
+          <input type="number" step="0.1" id="temperature" placeholder="Normal: 36.5–37.5" required>
+        </div>
+
+        <div class="form-group">
+          <label for="spo2">Oxygen Saturation - SpO₂ (%)</label>
+          <input type="number" id="spo2" placeholder="Normal: 95–100" required>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="surgicalSite">Surgical Site Inspection</label>
+          <select id="surgicalSite">
+            <option value="Normal">Normal (Clean, dry, intact)</option>
+            <option value="Mild Redness">Mild Redness / Warmth</option>
+            <option value="Pus/Discharge">Pus / Purulent Discharge / Foul Odour</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-assess full-width">Assess Complication Risk</button>
+      </form>
+
+      <!-- 6-Hour Heart Rate Trend Graph -->
+      <div class="chart-container">
+        <h3>6-Hour Heart Rate Trend (bpm)</h3>
+        <div class="canvas-wrapper">
+          <canvas id="hrChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel: Clinical Alert & Nursing Intervention -->
+    <section class="panel alert-panel">
+      <h2>Clinical Decision Support</h2>
+      <div id="alertBox" class="alert-box status-stable">
+        <div class="alert-header">
+          <span id="alertBadge" class="badge badge-stable">STABLE</span>
+          <h3 id="alertTitle">No Acute Complications Detected</h3>
+        </div>
+        <p id="alertSummary" class="alert-summary">
+          Vitals are within acceptable post-operative parameters. Continue routine ward monitoring.
+        </p>
+
+        <div class="checklist-container">
+          <h4>Nursing Intervention Checklist:</h4>
+          <ul id="nursingChecklist" class="checklist">
+            <li><input type="checkbox"> Record routine vitals every 4 hours.</li>
+            <li><input type="checkbox"> Assess pain score and administer prescribed analgesia.</li>
+            <li><input type="checkbox"> Encourage early ambulation and deep breathing exercises.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
