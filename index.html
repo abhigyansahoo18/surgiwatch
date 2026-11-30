@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SurgiWatch - Post-Op Early Warning System</title>
   <link rel="stylesheet" href="style.css">
-  <!-- Chart.js Library for Vitals Trend Graph -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
@@ -16,29 +15,65 @@
       <h1>SurgiWatch</h1>
       <span class="subtitle">Post-Op Early Warning & Nursing Guidance System</span>
     </div>
-    <button id="simulateBtn" class="btn-emergency">Simulate Emergency</button>
+    <button id="simulateBtn" class="btn-emergency" type="button">Simulate Emergency</button>
   </header>
 
   <!-- Main Dashboard Container -->
   <main class="dashboard">
-    
-    <!-- Left Sidebar: Ward Patient List -->
+
+    <!-- Left Sidebar: Dynamic Ward Patient List + Shift Handover -->
     <section class="panel sidebar">
-      <h2>General Surgery Ward- Block B</h2>
-      <p class="panel-hint">Select a patient to view or enter vitals</p>
+      <h2>Surgical Ward A</h2>
+      <p class="panel-hint">Add a patient or click a bed to enter vitals</p>
+
+      <!-- Add New Patient Form -->
+      <form id="addPatientForm" class="add-patient-form">
+        <input type="text" id="newBedInput" placeholder="Bed (e.g., Bed 05)" required>
+        <input type="text" id="newNameInput" placeholder="Patient Name" required>
+        <input type="text" id="newSurgeryInput" placeholder="Surgery & Day (e.g., Appendectomy, Day 1)" required>
+        <button type="submit" class="btn-add-patient">+ Add Patient to Ward</button>
+      </form>
+
       <div id="patientList" class="patient-list">
         <!-- Populated automatically by script.js -->
       </div>
+
+      <!-- Shift Handover Summary Box -->
+      <div class="handover-box">
+        <div class="handover-header">
+          <h3>Shift Handover Summary</h3>
+          <span class="handover-tag">Monitor / High Risk</span>
+        </div>
+        <div id="handoverList" class="handover-list">
+          <p class="empty-state">No elevated-risk patients flagged for handover.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- Center Panel: Vitals Entry Form + Trend Chart -->
+    <!-- Center Panel: Presets, Vitals Entry Form + Trend Chart -->
     <section class="panel vitals-panel">
       <div class="patient-header">
-        <h2 id="selectedPatientName">Bed 01: Rajesh Kumar</h2>
-        <span id="selectedPatientSurgery" class="surgery-tag">Laparoscopic Appendectomy (Post-Op Day 1)</span>
+        <h2 id="selectedPatientName">Select or Add a Patient</h2>
+        <span id="selectedPatientSurgery" class="surgery-tag">No patient selected</span>
+      </div>
+
+      <!-- Quick Scenario Presets -->
+      <div class="preset-bar">
+        <span class="preset-label">Quick Presets:</span>
+        <div class="preset-buttons">
+          <button type="button" class="btn-preset" data-preset="normal">Normal Post-Op</button>
+          <button type="button" class="btn-preset" data-preset="sepsis">Early Sepsis</button>
+          <button type="button" class="btn-preset" data-preset="hypoxia">Hypoxia</button>
+          <button type="button" class="btn-preset" data-preset="wound">Wound Infection</button>
+        </div>
       </div>
 
       <form id="vitalsForm" class="vitals-form">
+        <div class="form-group full-width">
+          <label for="editPatientName">Patient Name</label>
+          <input type="text" id="editPatientName" placeholder="Patient full name" required>
+        </div>
+
         <div class="form-group">
           <label for="heartRate">Heart Rate (bpm)</label>
           <input type="number" id="heartRate" placeholder="Normal: 60–100" required>
@@ -88,22 +123,35 @@
           <span id="alertBadge" class="badge badge-stable">STABLE</span>
           <h3 id="alertTitle">No Acute Complications Detected</h3>
         </div>
+
+        <div class="alert-meta">
+          <span id="escalationTier" class="escalation-pill tier-routine">Escalation: Routine Ward Care</span>
+          <span id="lastAssessedTime" class="assessed-time">Assessed: --:--</span>
+        </div>
+
         <p id="alertSummary" class="alert-summary">
           Vitals are within acceptable post-operative parameters. Continue routine ward monitoring.
         </p>
 
         <div class="checklist-container">
-          <h4>Nursing Intervention Checklist:</h4>
+          <div class="checklist-top">
+            <h4>Nursing Intervention Checklist:</h4>
+            <span id="checklistCounter" class="checklist-counter">0 / 3 completed</span>
+          </div>
           <ul id="nursingChecklist" class="checklist">
-            <li><input type="checkbox"> Record routine vitals every 4 hours.</li>
-            <li><input type="checkbox"> Assess pain score and administer prescribed analgesia.</li>
-            <li><input type="checkbox"> Encourage early ambulation and deep breathing exercises.</li>
+            <li><input type="checkbox"> <span>Record routine vitals every 4 hours.</span></li>
+            <li><input type="checkbox"> <span>Assess pain score and administer prescribed analgesia.</span></li>
+            <li><input type="checkbox"> <span>Encourage early ambulation and incentive spirometry.</span></li>
           </ul>
         </div>
       </div>
     </section>
 
   </main>
+
+  <footer class="prototype-footer">
+    Prototype decision-support tool for hackathon demonstration purposes only; not a substitute for clinical diagnosis or licensed medical judgment.
+  </footer>
 
   <script src="script.js"></script>
 </body>
