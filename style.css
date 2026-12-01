@@ -5,9 +5,12 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+html,
 body {
   background-color: #f0f4f8;
   color: #1e293b;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 /* Navbar */
@@ -49,7 +52,7 @@ body {
 /* Main 3-Column Layout */
 .dashboard {
   display: grid;
-  grid-template-columns: 1fr 1.35fr 1.35fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1.35fr);
   gap: 1.5rem;
   padding: 1.5rem 2rem 1rem;
   max-width: 1440px;
@@ -61,6 +64,7 @@ body {
   border-radius: 10px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(15, 76, 129, 0.08);
+  min-width: 0;
 }
 
 .panel h2 {
@@ -376,6 +380,4 @@ input:focus, select:focus {
   border-top: 1px solid #e2e8f0;
 }
 
-.chart-container h3 {
-  font-size: 0.95rem;
-  color: #0f4c81;
+.chart-container
