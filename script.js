@@ -45,6 +45,7 @@ const newBedInput = document.getElementById("newBedInput");
 const newNameInput = document.getElementById("newNameInput");
 const newSurgeryInput = document.getElementById("newSurgeryInput");
 
+const clearWardBtn = document.getElementById("clearWardBtn");
 const patientListEl = document.getElementById("patientList");
 const handoverListEl = document.getElementById("handoverList");
 const selectedNameEl = document.getElementById("selectedPatientName");
@@ -89,6 +90,46 @@ function savePatients() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(patients));
   } catch (err) {
     // Ignore storage errors in restricted browser modes
+  }
+}
+
+function resetCenterAndAlert() {
+  currentPatientId = null;
+  selectedNameEl.textContent = "Select or Add a Patient";
+  selectedSurgeryEl.textContent = "No patient selected";
+  vitalsForm.reset();
+
+  alertBox.className = "alert-box status-stable";
+  alertBadge.className = "badge badge-stable";
+  alertBadge.textContent = "STABLE";
+  escalationTierEl.className = "escalation-pill tier-routine";
+  escalationTierEl.textContent = "Escalation: Routine Ward Care";
+  lastAssessedTimeEl.textContent = "Assessed: --:--";
+  alertTitle.textContent = "No Acute Complications Detected";
+  alertSummary.textContent = "Vitals are within acceptable post-operative parameters. Continue routine ward monitoring.";
+  checklistEl.innerHTML = `
+    <li><input type="checkbox"> <span>Record routine vitals every 4 hours.</span></li>
+    <li><input type="checkbox"> <span>Assess pain score and administer prescribed analgesia.</span></li>
+    <li><input type="checkbox"> <span>Encourage early ambulation and incentive spirometry.</span></li>
+  `;
+  updateChecklistCounter();
+  updateHeartRateChart([75, 75, 75, 75, 75, 75], "stable");
+}
+
+function dischargePatient(id) {
+  patients = patients.filter(p => p.id !== id);
+  savePatients();
+
+  if (patients.length === 0) {
+    renderPatientList();
+    resetCenterAndAlert();
+    return;
+  }
+
+  if (currentPatientId === id) {
+    selectPatient(patients[0].id);
+  } else {
+    renderPatientList();
   }
 }
 
@@ -207,10 +248,19 @@ function renderPatientList() {
     card.innerHTML = `
       <div class="patient-card-top">
         <h3>${patient.bed}: ${patient.name}</h3>
-        <span class="badge ${badgeClass}">${badgeText}</span>
+        <div class="patient-card-actions">
+          <span class="badge ${badgeClass}">${badgeText}</span>
+          <button type="button" class="btn-discharge" title="Discharge patient">Discharge</button>
+        </div>
       </div>
       <p>${patient.surgery}</p>
     `;
+
+    const dischargeBtn = card.querySelector(".btn-discharge");
+    dischargeBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      dischargePatient(patient.id);
+    });
 
     card.addEventListener("click", () => selectPatient(patient.id));
     patientListEl.appendChild(card);
@@ -397,6 +447,13 @@ presetButtons.forEach(btn => {
       editPatientNameInput.value
     );
   });
+});
+
+clearWardBtn.addEventListener("click", function () {
+  patients = [];
+  savePatients();
+  renderPatientList();
+  resetCenterAndAlert();
 });
 
 addPatientForm.addEventListener("submit", function (e) {

@@ -23,14 +23,17 @@
 
     <!-- Left Sidebar: Dynamic Ward Patient List + Shift Handover -->
     <section class="panel sidebar">
-      <h2>Surgical Ward A</h2>
+      <div class="sidebar-top">
+        <h2>Surgical Ward A</h2>
+        <button id="clearWardBtn" class="btn-clear-ward" type="button">Clear Ward</button>
+      </div>
       <p class="panel-hint">Add a patient or click a bed to enter vitals</p>
 
       <!-- Add New Patient Form -->
       <form id="addPatientForm" class="add-patient-form">
         <input type="text" id="newBedInput" placeholder="Bed (e.g., Bed 05)" required>
         <input type="text" id="newNameInput" placeholder="Patient Name" required>
-        <input type="text" id="newSurgeryInput" placeholder="Surgery & Day (e.g., Appendectomy, Day 1)" required>
+        <input type="text" id="newSurgeryInput" placeholder="Surgery (e.g., Laparoscopic Appendectomy)" required>
         <button type="submit" class="btn-add-patient">+ Add Patient to Ward</button>
       </form>
 
@@ -150,7 +153,7 @@
   </main>
 
   <footer class="prototype-footer">
-    Prototype decision-support tool for hackathon demonstration purposes only; not a substitute for clinical diagnosis or licensed medical judgment.
+    Educational hackathon prototype for clinical workflow support only; not a substitute for clinical diagnosis or licensed medical judgment.
   </footer>
 
   <script src="script.js"></script>
